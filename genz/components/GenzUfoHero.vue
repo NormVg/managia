@@ -80,8 +80,8 @@ const cfg: EngineConfig = {
   debrisSpeed: 0.6,
 }
 
-const title = "MANAGIA AFTER HOURS"
-const tagline = "UNLEASH THE CHAOS. NO RULES. NO LIMITS."
+const title = "WE DO EVERYTHING"
+const tagline = "A COLLECTIVE OF MBA STUDENTS REDEFINING WHAT A CLUB CAN BE. WE BUILD. WE HOST. WE PLAY."
 const credits = [
   { role: "curated by", name: "THE VISIONARIES" },
   { role: "soundscapes", name: "THE UNDERGROUND" },
@@ -92,13 +92,13 @@ const credits = [
 ]
 
 const TUNNEL_FRAGMENTS = [
-  "WELCOME TO THE CLUB",
-  "EXPECT THE UNEXPECTED",
-  "WE OWN THE NIGHT",
-  "NO PHOTOS ALLOWED",
-  "LEAVE YOUR EGO AT THE DOOR",
+  "WE BUILD",
+  "WE HOST",
+  "WE PLAY",
+  "REDEFINING THE CLUB",
+  "MBA COLLECTIVE",
   "MANAGIA REDEFINED",
-  "CHAOS IS THE NEW ORDER"
+  "WE DO EVERYTHING"
 ]
 
 // ─── FONTS ───────────────────────────────────────────────────────────────────
@@ -292,8 +292,8 @@ onMounted(() => {
   type TextEntry = { text: string; font: string; fontSize: number; color: string; alpha: number; yOffset: number; maxWidth: number; lineHeight: number; column: "left" | "right" | "center" }
   function buildTextEntries(scale: number, availH: number, twoCol: boolean): TextEntry[] {
     const entries: TextEntry[] = [
-      { text: title, font: `900 130px ${F_DISPLAY}`, fontSize: 130 * scale, color: COL_TITLE_GHOST, alpha: 0.8, yOffset: -20 * scale, maxWidth: 1300, lineHeight: 140 * scale, column: "center" },
-      { text: tagline, font: `700 13px ${F_MONO}`, fontSize: 13 * scale, color: COL_DIM, alpha: 0.6, yOffset: 130 * scale, maxWidth: 900, lineHeight: 20, column: "center" },
+      { text: tagline, font: `700 13px ${F_MONO}`, fontSize: 13 * scale, color: COL_DIM, alpha: 0.6, yOffset: -50 * scale, maxWidth: 1300, lineHeight: 20, column: "center" },
+      { text: title, font: `900 130px ${F_DISPLAY}`, fontSize: 130 * scale, color: COL_TITLE_GHOST, alpha: 0.8, yOffset: -10 * scale, maxWidth: 1300, lineHeight: 140 * scale, column: "center" },
     ]
     const startY = 210 * scale
     const rowCount = twoCol ? Math.ceil(credits.length / 2) : credits.length

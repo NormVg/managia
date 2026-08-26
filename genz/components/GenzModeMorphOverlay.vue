@@ -138,7 +138,7 @@ const sound = useSoundEngine()
 const rootRef = ref<HTMLElement | null>(null)
 const portrait = ref(false)
 const assetsBase = 'https://cdn.jsdelivr.net/gh/gughigug/broken-by-design-assets@main'
-const displayTitle = 'MANAGIA'
+const displayTitle = 'UNMANAGED'
 
 const isGlassVisible = computed(() => {
   return (

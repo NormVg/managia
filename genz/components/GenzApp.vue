@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#07070A] text-white selection:bg-[#CCFF00] selection:text-black relative overflow-x-hidden">
+  <div class="min-h-screen bg-[#07070A] text-white selection:bg-[#FF2A5F] selection:text-white relative overflow-x-hidden">
     
     <!-- Real-time 21st.dev Phyrs ASCII / Dither Canvas2D Background Shader -->
     <GenzPhyrsAsciiBackground />
@@ -31,9 +31,8 @@
       
       <!-- 2. UFO Abduction Credits Interactive Section -->
       <GenzUfoHero />
-      
-      <!-- 3. Infinite Members Slider -->
-      <GenzMembersSlider />
+      <!-- 3. Blood Quote Section -->
+      <GenzBloodQuote />
     </main>
 
     <!-- Gen-Z Cyber Footer removed for empty canvas -->
@@ -62,7 +61,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import GenzPhyrsAsciiBackground from './GenzPhyrsAsciiBackground.vue'
 import GenzPoemHero from './GenzPoemHero.vue'
 import GenzUfoHero from './GenzUfoHero.vue'
-import GenzMembersSlider from './GenzMembersSlider.vue'
+import GenzBloodQuote from './GenzBloodQuote.vue'
 import GenzSecretTerminal from './GenzSecretTerminal.vue'
 import { useSoundEngine } from '~~/genz/composables/useSoundEngine'
 import { useMode } from '~~/genz/composables/useMode'

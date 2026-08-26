@@ -66,7 +66,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 // ─── Poem HTML ───────────────────────────────────────────────────────────────
-const PHRASE_HTML = '<span class="brand-red">MANAGIA</span> — A Club where passion is born and raised   ✶   '
+const PHRASE_HTML = '<span class="brand-red">UNMANAGED</span> — A Club where passion is born and raised   ✶   '
 // 40 repeats gives ~100,000px of text; well beyond any single animation cycle.
 const REPEAT = 40
 
