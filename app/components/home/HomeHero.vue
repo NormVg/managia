@@ -2,14 +2,41 @@
 import { useScrollReveal } from '~/composables/useScrollReveal'
 import { useParallax } from '~/composables/useParallax'
 import { NAV_LINKS } from '~/constants/data'
+import { useMode } from '~~/genz/composables/useMode'
+import { useSoundEngine } from '~~/genz/composables/useSoundEngine'
+import BaseButton from '~/components/ui/BaseButton.vue'
+
+const { toggleMode } = useMode()
+const sound = useSoundEngine()
+
+const handleModeSwitch = (e: MouseEvent) => {
+  toggleMode({ x: e.clientX, y: e.clientY })
+}
 
 useScrollReveal('.hero-reveal')
 useParallax('.parallax-hero-img', 0.15)
 </script>
 
 <template>
-  <section class="relative min-h-[100dvh] bg-root pt-8 md:pt-12 pb-6 px-4 md:px-8 flex flex-col items-center overflow-hidden">
+  <section class="relative min-h-[100dvh] bg-root pt-6 md:pt-10 pb-6 px-4 md:px-8 flex flex-col items-center overflow-hidden">
     
+    <!-- Top Utility & Mode Switcher Bar -->
+    <div class="w-full max-w-[1800px] mx-auto flex items-center justify-between mb-4 md:mb-6 px-2 hero-reveal">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-surface-dark"></span>
+        <span class="font-mono text-xs text-surface-dark font-bold tracking-wider uppercase">MANAGIA // MBA COLLECTIVE</span>
+      </div>
+
+      <!-- Top Unleash Chaos Button (Clean, No Emojis, No Green Lights) -->
+      <button
+        @click="handleModeSwitch"
+        @mouseenter="sound.playHover"
+        class="inline-flex items-center px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-surface-dark text-root hover:bg-black border border-surface-dark/20 shadow-md hover:scale-105 active:scale-95 transition-all duration-300 font-sans text-[11px] sm:text-xs font-bold tracking-wider uppercase cursor-pointer whitespace-nowrap shrink-0"
+      >
+        UNLEASH CHAOS
+      </button>
+    </div>
+
     <!-- Massive Text (Left-aligned, edge-to-edge) -->
     <div class="w-full max-w-[1800px] mx-auto flex justify-start hero-reveal">
       <h1 class="font-display font-bold leading-[0.8] tracking-tighter text-surface-dark uppercase whitespace-nowrap text-[17vw] xl:text-[16vw]">
@@ -29,9 +56,9 @@ useParallax('.parallax-hero-img', 0.15)
 
       <!-- Center: CTA Button -->
       <div class="flex justify-start md:justify-center">
-        <UiBaseButton to="https://forms.gle/managia-join-form" variant="primary" size="md">
+        <BaseButton to="https://forms.gle/managia-join-form" variant="primary" size="md">
           Get in Touch
-        </UiBaseButton>
+        </BaseButton>
       </div>
 
       <!-- Right: Links -->
@@ -60,8 +87,10 @@ useParallax('.parallax-hero-img', 0.15)
       <div class="absolute inset-0 bg-surface-dark/10 group-hover:bg-root transition-colors duration-700"></div>
 
       <!-- Circular Badge with Micro-Interactions -->
-      <div class="absolute bottom-6 right-6 md:bottom-12 md:right-12 w-32 h-32 md:w-40 md:h-40 bg-root rounded-full flex items-center justify-center shadow-card z-20 cursor-pointer group/badge hover:scale-110 transition-transform duration-500 ease-out">
-        <svg class="w-full h-full text-surface-dark animate-[spin_15s_linear_infinite] group-hover/badge:[animation-play-state:paused]" viewBox="0 0 100 100">
+      <div 
+        class="absolute bottom-6 right-6 md:bottom-12 md:right-12 w-32 h-32 md:w-40 md:h-40 bg-root rounded-full flex items-center justify-center shadow-card z-20 group/badge hover:scale-105 transition-transform duration-500 ease-out pointer-events-none"
+      >
+        <svg class="w-full h-full text-surface-dark animate-[spin_15s_linear_infinite]" viewBox="0 0 100 100">
           <path id="curve" fill="transparent" d="M 50 15 A 35 35 0 1 1 49.9 15" />
           <text class="font-mono text-[9px] md:text-[10px] font-bold tracking-[0.2em] uppercase" fill="currentColor">
             <textPath href="#curve" startOffset="0%">
@@ -70,7 +99,7 @@ useParallax('.parallax-hero-img', 0.15)
           </text>
         </svg>
         <!-- Center Logo in Badge -->
-        <img src="/logo-dark.svg" class="absolute w-10 h-10 md:w-12 md:h-12 opacity-90 group-hover/badge:rotate-[360deg] group-hover/badge:scale-110 transition-all duration-700 ease-out" alt="Logo" />
+        <img src="/logo-dark.svg" class="absolute w-10 h-10 md:w-12 md:h-12 opacity-90" alt="Logo" />
       </div>
     </div>
 

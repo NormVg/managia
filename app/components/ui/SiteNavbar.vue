@@ -32,8 +32,16 @@
         </NuxtLink>
       </nav>
 
-      <!-- Right: CTA & Mobile Toggle -->
-      <div class="flex-1 flex items-center justify-end gap-4">
+      <!-- Right: CTA, Mode Switcher & Mobile Toggle -->
+      <div class="flex-1 flex items-center justify-end gap-3 md:gap-4">
+        <!-- Reality Morph Switcher -->
+        <button
+          @click="handleModeSwitch"
+          class="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full bg-surface-mid/80 hover:bg-surface-mid border border-white/10 text-xs font-semibold text-text-light/90 hover:text-text-light transition-all active:scale-95 uppercase tracking-wider"
+        >
+          UNLEASH CHAOS
+        </button>
+
         <UiBaseButton variant="primary" class="hidden md:inline-flex" size="md" to="https://forms.gle/managia-join-form">
           Join Us
         </UiBaseButton>
@@ -59,10 +67,18 @@ import { useRoute } from 'vue-router';
 import { NAV_LINKS } from '~/constants/data';
 import BaseButton from './BaseButton.vue';
 import MobileMenu from './MobileMenu.vue';
+import { useMode } from '~~/genz/composables/useMode';
+import { useSoundEngine } from '~~/genz/composables/useSoundEngine';
 
 const route = useRoute();
 const isMenuOpen = ref(false);
 const isScrolled = ref(false);
+const { toggleMode } = useMode();
+const sound = useSoundEngine();
+
+const handleModeSwitch = (e: MouseEvent) => {
+  toggleMode({ x: e.clientX, y: e.clientY });
+};
 
 // Determine if we are on the homepage
 const isHome = computed(() => route.path === '/');

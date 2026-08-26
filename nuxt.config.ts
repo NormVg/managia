@@ -6,7 +6,17 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@nuxtjs/google-fonts',
   ],
-  css: ['~/assets/css/main.css'],
+  css: [
+    '~/assets/css/main.css',
+    '~~/genz/assets/genz.css'
+  ],
+  components: [
+    { path: '~/components' },
+    { path: '~~/genz/components', prefix: 'Genz' },
+  ],
+  alias: {
+    '~~/genz': './genz',
+  },
   app: {
     head: {
       title: 'Managia',

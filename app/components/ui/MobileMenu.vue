@@ -36,7 +36,14 @@
           </NuxtLink>
         </nav>
         
-        <div class="mt-auto pt-8 border-t border-border-dark">
+        <div class="mt-auto pt-8 border-t border-border-dark space-y-3">
+          <button
+            @click="handleModeSwitch"
+            class="w-full py-3 rounded-full bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 text-xs font-bold tracking-widest uppercase transition-all flex items-center justify-center gap-2"
+          >
+            <span>UNLEASH CHAOS</span>
+          </button>
+          
           <UiBaseButton variant="primary" class="w-full" size="lg" to="https://forms.gle/managia-join-form" @click="$emit('close')">
             Join Us
           </UiBaseButton>
@@ -49,6 +56,7 @@
 <script setup lang="ts">
 import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { NAV_LINKS } from '~/constants/data';
+import { useMode } from '~~/genz/composables/useMode';
 import BaseButton from './BaseButton.vue';
 
 const props = defineProps<{
@@ -59,7 +67,13 @@ const emit = defineEmits<{
   (e: 'close'): void;
 }>();
 
+const { toggleMode } = useMode();
 const menuRef = ref<HTMLElement | null>(null);
+
+const handleModeSwitch = (e: MouseEvent) => {
+  emit('close');
+  toggleMode({ x: e.clientX, y: e.clientY });
+};
 
 watch(() => props.isOpen, (newVal) => {
   if (typeof window !== 'undefined') {

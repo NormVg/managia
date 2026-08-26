@@ -6,6 +6,7 @@ export default {
     "./app/pages/**/*.vue",
     "./app/plugins/**/*.{js,ts}",
     "./app/app.vue",
+    "./genz/**/*.{js,vue,ts}",
   ],
   theme: {
     extend: {

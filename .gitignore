@@ -22,3 +22,11 @@ logs
 .env
 .env.*
 !.env.example
+
+# Media / scratch files — not for version control
+*.mp4
+fix_*.cjs
+fix_*.js
+test-*.cjs
+scratch.html
+scratch_frames/
