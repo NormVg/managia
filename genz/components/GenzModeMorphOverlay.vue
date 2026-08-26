@@ -463,7 +463,7 @@ const setupInteractiveGlass = () => {
     const onEnter = () => {
       hovered.add(i)
       el.classList.add('bbd2-shard--hot')
-      sound.playClick()
+      sound.playCrack()
     }
 
     const onLeave = () => {

@@ -4,8 +4,25 @@
     <!-- Real-time 21st.dev Phyrs ASCII / Dither Canvas2D Background Shader -->
     <GenzPhyrsAsciiBackground />
 
-    <!-- Gen-Z Sticky HUD Navbar -->
-    <GenzNavbar @openTerminal="isTerminalOpen = true" />
+    <!-- Minimal Floating Logo -->
+    <div
+      class="absolute top-6 left-6 z-50 flex items-center cursor-pointer group select-none hover:scale-105 transition-transform duration-300"
+      @mouseenter="sound.playHover"
+    >
+      <img src="/logo.svg" alt="Managia Logo" class="h-12 w-auto" />
+    </div>
+
+    <!-- Right Side Actions -->
+    <div class="absolute top-6 right-6 z-50 flex items-center gap-3">
+      <!-- Manage Chaos Switcher (Returns to Clean Mode) -->
+      <button
+        @mouseenter="sound.playHover"
+        @click="(e) => { sound.unmute(); sound.playGlassShatter(); setMode('clean', { x: e.clientX, y: e.clientY }) }"
+        class="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full bg-[#12121A]/80 hover:bg-[#12121A] border border-white/10 text-xs font-semibold text-white/90 hover:text-white transition-all active:scale-95 uppercase tracking-wider"
+      >
+        MANAGE CHAOS
+      </button>
+    </div>
 
     <!-- Main Content Flow -->
     <main class="relative z-10">
@@ -43,14 +60,15 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import GenzPhyrsAsciiBackground from './GenzPhyrsAsciiBackground.vue'
-import GenzNavbar from './GenzNavbar.vue'
 import GenzPoemHero from './GenzPoemHero.vue'
 import GenzUfoHero from './GenzUfoHero.vue'
 import GenzMembersSlider from './GenzMembersSlider.vue'
 import GenzSecretTerminal from './GenzSecretTerminal.vue'
 import { useSoundEngine } from '~~/genz/composables/useSoundEngine'
+import { useMode } from '~~/genz/composables/useMode'
 
 const sound = useSoundEngine()
+const { setMode } = useMode()
 const isTerminalOpen = ref(false)
 const beatpadRef = ref<HTMLDivElement | null>(null)
 const toastMessage = ref<string | null>(null)

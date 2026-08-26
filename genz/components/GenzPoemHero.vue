@@ -6,6 +6,10 @@
         class="content"
         style="display: block; width: 1000px; height: 562px;"
       >
+          <!-- Left and Right Hands in the void, outside the screen -->
+          <img class="ascii-hand left-hand" src="/images/left-hand.png" alt="" aria-hidden="true" />
+          <img class="ascii-hand right-hand" src="/images/right-hand.png" alt="" aria-hidden="true" />
+
           <!-- All 3D cubes (primary + reflection) anchored here for rAF queries -->
           <div class="container-full-3d" ref="cubeContainerRef">
 
@@ -255,6 +259,29 @@ onUnmounted(() => {
   height: auto;
   pointer-events: none;
   filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.95));
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ASCII HANDS — Framing the text loop OUTSIDE the screen
+───────────────────────────────────────────────────────────────────────────── */
+.ascii-hand {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 80%; /* Scales relative to the 562px content box */
+  z-index: 15;
+  pointer-events: none;
+  filter: drop-shadow(0 0 15px rgba(204, 255, 0, 0.2));
+}
+
+.left-hand {
+  right: 100%;
+  margin-right: -10px; /* Adjusted to make fingertips barely touch the edge */
+}
+
+.right-hand {
+  left: 100%;
+  margin-left: -10px;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────

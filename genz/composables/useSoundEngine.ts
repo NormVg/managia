@@ -25,6 +25,13 @@ export function useSoundEngine() {
     }
   }
 
+  const unmute = () => {
+    isMuted.value = false
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('managia_muted', 'false')
+    }
+  }
+
   const initSound = () => {
     if (typeof window === 'undefined') return
     const saved = localStorage.getItem('managia_muted')
@@ -154,6 +161,32 @@ export function useSoundEngine() {
     osc.stop(now + dur)
   }
 
+  // Exact Crack Sound from the React Glass Implementation
+  const playCrack = () => {
+    if (isMuted.value) return
+    const ctx = getAudioContext()
+    if (!ctx) return
+    const now = ctx.currentTime
+    const size = Math.floor(ctx.sampleRate * 0.09)
+    const buffer = ctx.createBuffer(1, size, ctx.sampleRate)
+    const data = buffer.getChannelData(0)
+    for (let i = 0; i < size; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / size, 2)
+    }
+    const noise = ctx.createBufferSource()
+    noise.buffer = buffer
+    const hp = ctx.createBiquadFilter()
+    hp.type = 'highpass'
+    hp.frequency.value = 3000
+    const g = ctx.createGain()
+    g.gain.setValueAtTime(0.22, now)
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.09)
+    noise.connect(hp)
+    hp.connect(g)
+    g.connect(ctx.destination)
+    noise.start(now)
+  }
+
   // 5. Procedural Glass Shatter Sound (Impact + Crack + Resonant Shards)
   const playGlassShatter = () => {
     if (isMuted.value) return
@@ -240,11 +273,13 @@ export function useSoundEngine() {
   return {
     isMuted: readonly(isMuted),
     toggleMute,
+    unmute,
     initSound,
     playClick,
     playHover,
     playWarp,
     playGlassShatter,
+    playCrack,
     playPad,
     playConfetti,
   }
