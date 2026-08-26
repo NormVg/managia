@@ -1,10 +1,7 @@
 <template>
   <div class="min-h-screen bg-[#07070A] text-white selection:bg-[#FF2A5F] selection:text-white relative overflow-x-hidden">
     
-    <!-- Real-time 21st.dev Phyrs ASCII / Dither Canvas2D Background Shader -->
-    <GenzPhyrsAsciiBackground />
-
-    <!-- Minimal Floating Logo -->
+    <!-- Top Navigation Bar -->
     <div
       class="absolute top-6 left-6 z-50 flex items-center cursor-pointer group select-none hover:scale-105 transition-transform duration-300"
       @mouseenter="sound.playHover"
@@ -29,8 +26,25 @@
       <!-- 1. 3D Poem Hero Room Landing Section -->
       <GenzPoemHero />
       
+      <!-- Timeline Light Beam Connector 1 -->
+      <div class="h-[80vh] w-full pointer-events-none bg-transparent flex justify-center py-10">
+        <div 
+          class="h-full w-[2px]"
+          style="background: linear-gradient(to bottom, transparent 0%, #E6E6FA 15%, #E6E6FA 85%, transparent 100%); box-shadow: 0 0 20px rgba(230, 230, 250, 0.6), 0 0 40px rgba(181, 126, 220, 0.4);"
+        ></div>
+      </div>
+
       <!-- 2. UFO Abduction Credits Interactive Section -->
       <GenzUfoHero />
+
+      <!-- Timeline Light Beam Connector 2 -->
+      <div class="h-[80vh] w-full pointer-events-none bg-transparent flex justify-center py-10">
+        <div 
+          class="h-full w-[2px]"
+          style="background: linear-gradient(to bottom, transparent 0%, #E6E6FA 15%, #E6E6FA 85%, transparent 100%); box-shadow: 0 0 20px rgba(230, 230, 250, 0.6), 0 0 40px rgba(181, 126, 220, 0.4);"
+        ></div>
+      </div>
+
       <!-- 3. Blood Quote Section -->
       <GenzBloodQuote />
     </main>
@@ -58,7 +72,6 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import GenzPhyrsAsciiBackground from './GenzPhyrsAsciiBackground.vue'
 import GenzPoemHero from './GenzPoemHero.vue'
 import GenzUfoHero from './GenzUfoHero.vue'
 import GenzBloodQuote from './GenzBloodQuote.vue'
