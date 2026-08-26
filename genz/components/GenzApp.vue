@@ -12,18 +12,14 @@
       <!-- 1. 3D Poem Hero Room Landing Section -->
       <GenzPoemHero />
       
-      <GenzVerticals />
-      <GenzEventsVault @rsvpSuccess="handleRsvpToast" />
-      <div ref="beatpadRef">
-        <GenzBeatpad />
-      </div>
-      <GenzTeamRoster />
-      <GenzWallOfChaos />
-      <GenzJoinCta />
+      <!-- 2. UFO Abduction Credits Interactive Section -->
+      <GenzUfoHero />
+      
+      <!-- 3. Infinite Members Slider -->
+      <GenzMembersSlider />
     </main>
 
-    <!-- Gen-Z Cyber Footer -->
-    <GenzFooter />
+    <!-- Gen-Z Cyber Footer removed for empty canvas -->
 
     <!-- Secret CLI Terminal Modal -->
     <GenzSecretTerminal
@@ -49,13 +45,8 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import GenzPhyrsAsciiBackground from './GenzPhyrsAsciiBackground.vue'
 import GenzNavbar from './GenzNavbar.vue'
 import GenzPoemHero from './GenzPoemHero.vue'
-import GenzVerticals from './GenzVerticals.vue'
-import GenzEventsVault from './GenzEventsVault.vue'
-import GenzBeatpad from './GenzBeatpad.vue'
-import GenzTeamRoster from './GenzTeamRoster.vue'
-import GenzWallOfChaos from './GenzWallOfChaos.vue'
-import GenzJoinCta from './GenzJoinCta.vue'
-import GenzFooter from './GenzFooter.vue'
+import GenzUfoHero from './GenzUfoHero.vue'
+import GenzMembersSlider from './GenzMembersSlider.vue'
 import GenzSecretTerminal from './GenzSecretTerminal.vue'
 import { useSoundEngine } from '~~/genz/composables/useSoundEngine'
 

@@ -250,7 +250,7 @@ onUnmounted(() => {
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
-  width: 345px;
+  width: 449px;
   max-width: none;
   height: auto;
   pointer-events: none;
@@ -266,7 +266,7 @@ onUnmounted(() => {
 .animated.hue {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 20;
   pointer-events: none;
   mix-blend-mode: color;
   animation: hue-cycle-overlay 18s ease-in-out infinite;
