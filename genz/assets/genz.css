@@ -214,3 +214,36 @@
 .portal-expanding {
   transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* ─── Performance: GPU Containment ───────────────────────────────────────── */
+
+/*
+ * CSS containment on connector sections:
+ * Prevents internal layout changes (WebGL canvas resize, opacity transitions)
+ * from triggering layout recalculation on the rest of the page.
+ * This is critical for smooth Lenis scrolling when WebGL components are active.
+ */
+#connector-2 {
+  contain: layout style;
+  transform: translateZ(0); /* Promote to own compositor layer */
+}
+
+/*
+ * Promote the light beam divs to their own layer — they use box-shadow which
+ * is expensive to repaint. A dedicated layer means the browser doesn't need
+ * to repaint the beam when surrounding content changes.
+ */
+#connector-2 > div:last-child,
+#connector-3 > div:last-child {
+  will-change: opacity;
+  transform: translateZ(0);
+}
+
+/*
+ * The scroll-driven opacity wrappers: hint to browser these will change,
+ * so it can pre-promote them to compositor layers.
+ */
+#connector-2 > div:first-child,
+#connector-3 > div:first-child {
+  will-change: opacity;
+}

@@ -83,6 +83,13 @@
 
         <span :ref="(el) => { if (el) textSegmentsRef[7] = el as HTMLSpanElement }" class="text-segment opacity-0 block mt-2 text-white">LEGACY.</span>
       </h1>
+
+      <!-- Crosshair cursor + hover card (only active in Phase 4) -->
+      <GenzTeamCrosshair
+        :active="isPhase4"
+        :duplicateIconEls="duplicateIconEls"
+        :members="teamMembersData"
+      />
     </section>
   </div>
 </template>
@@ -95,6 +102,7 @@ import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, EffectFade } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/effect-fade'
+import GenzTeamCrosshair from './GenzTeamCrosshair.vue'
 
 import { TEAM_MEMBERS } from '~/constants/data'
 
@@ -114,6 +122,10 @@ const teamInfoRefs = ref<(HTMLDivElement)[]>([])
 const textSegmentsRef = ref<(HTMLSpanElement)[]>([])
 const placeholdersRef = ref<(HTMLDivElement)[]>([])
 
+// Phase 4 state — drives crosshair activation
+const isPhase4 = ref(false)
+// Expose the live duplicateIcons array to the crosshair component
+const duplicateIconEls = ref<HTMLElement[]>([])
 let duplicateIcons: HTMLElement[] | null = null
 let textAnimationOrder: { segment: HTMLElement; originalIndex: number }[] = []
 let mm: gsap.MatchMedia
@@ -153,6 +165,8 @@ onMounted(async () => {
       pin: true,
       pinSpacing: true,
       scrub: 1,
+      onLeave: () => { isPhase4.value = false },
+      onLeaveBack: () => { isPhase4.value = false },
       onUpdate: (self) => {
         const progress = self.progress
 
@@ -162,6 +176,7 @@ onMounted(async () => {
 
         if (progress < 0.3) {
           // Phase 1: Scroll down -> Image banner translates up and out
+          isPhase4.value = false
           const moveProgress = progress / 0.3
           const containerMoveY = -window.innerHeight * 0.3 * moveProgress
 
@@ -182,6 +197,7 @@ onMounted(async () => {
           if (duplicateIcons) {
             duplicateIcons.forEach((d) => d.parentNode?.removeChild(d))
             duplicateIcons = null
+            duplicateIconEls.value = []
           }
 
           gsap.set(animatedIconsRef.value, { x: 0, y: containerMoveY, scale: 1, opacity: 1 })
@@ -197,6 +213,7 @@ onMounted(async () => {
 
         } else if (progress < 0.6) {
           // Phase 2: Icons collapse toward the center of the screen
+          isPhase4.value = false
           const scaleProgress = (progress - 0.3) / 0.3
 
           // Fade out the labels quickly right as shrinking begins
@@ -210,6 +227,7 @@ onMounted(async () => {
           if (duplicateIcons) {
             duplicateIcons.forEach((d) => d.parentNode?.removeChild(d))
             duplicateIcons = null
+            duplicateIconEls.value = []
           }
 
           const containerRect = animatedIconsRef.value!.getBoundingClientRect()
@@ -227,6 +245,7 @@ onMounted(async () => {
 
         } else if (progress < 0.75) {
           // Phase 3: Icons split off and fly to their specific placeholder targets
+          isPhase4.value = false
           const moveProgress = (progress - 0.6) / 0.15
 
           teamInfoRefs.value.forEach(info => {
@@ -264,6 +283,7 @@ onMounted(async () => {
                   })
                   document.body.appendChild(duplicate)
                   duplicateIcons!.push(duplicate)
+                  duplicateIconEls.value = duplicateIcons!
                 }
               }
             })
@@ -298,6 +318,7 @@ onMounted(async () => {
 
         } else {
           // Phase 4: Text randomly fades in alongside the placed icons
+          isPhase4.value = true
           teamInfoRefs.value.forEach(info => {
             if (info) gsap.set(info, { opacity: 0 })
           })
