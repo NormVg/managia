@@ -53,9 +53,18 @@
       <GenzUfoHero />
 
       <!-- Timeline Light Beam Connector 2 -->
-      <div class="h-[80vh] w-full pointer-events-none bg-transparent flex justify-center py-10">
+      <div id="connector-2" class="h-[80vh] w-full pointer-events-none flex flex-col items-center justify-center relative overflow-hidden bg-black/20">
+        
+        <!-- ASCII Canvas Container -->
         <div 
-          class="h-full w-[2px]"
+          class="absolute inset-0 flex items-center justify-center pointer-events-auto mix-blend-screen"
+          :style="{ opacity: spacer2AsciiOpacity }"
+        >
+          <GenzAsciiText text="UNMANAGED" :asciiFontSize="8" :textFontSize="200" :planeBaseHeight="5.6" />
+        </div>
+
+        <div 
+          class="h-full w-[2px] z-10 pointer-events-none"
           style="background: linear-gradient(to bottom, transparent 0%, #E6E6FA 15%, #E6E6FA 85%, transparent 100%); box-shadow: 0 0 20px rgba(230, 230, 250, 0.6), 0 0 40px rgba(181, 126, 220, 0.4);"
         ></div>
       </div>
@@ -72,7 +81,18 @@
       </div>
 
       <!-- 4. Team Members Section (GSAP Pinned Scroll) -->
-      <GenzTeamMembers />
+      <GenzTeamMembers id="core-syndicate" />
+
+      <!-- Timeline Light Beam Connector 4 -->
+      <div class="h-[80vh] w-full pointer-events-none bg-transparent flex justify-center py-10">
+        <div 
+          class="h-full w-[2px]"
+          style="background: linear-gradient(to bottom, transparent 0%, #E6E6FA 15%, #E6E6FA 85%, transparent 100%); box-shadow: 0 0 20px rgba(230, 230, 250, 0.6), 0 0 40px rgba(181, 126, 220, 0.4);"
+        ></div>
+      </div>
+
+      <!-- 5. Events Section (Vue 3 Native Transitions Carousel) -->
+      <GenzEvents id="events-archive" />
     </main>
 
     <!-- Gen-Z Cyber Footer removed for empty canvas -->
@@ -102,7 +122,9 @@ import GenzPoemHero from './GenzPoemHero.vue'
 import GenzUfoHero from './GenzUfoHero.vue'
 import GenzBloodQuote from './GenzBloodQuote.vue'
 import GenzTeamMembers from './GenzTeamMembers.vue'
+import GenzEvents from './GenzEvents.vue'
 import GenzSecretTerminal from './GenzSecretTerminal.vue'
+import GenzAsciiText from './GenzAsciiText.vue'
 import { useSoundEngine } from '~~/genz/composables/useSoundEngine'
 import { useMode } from '~~/genz/composables/useMode'
 
@@ -118,6 +140,7 @@ const toastMessage = ref<string | null>(null)
 const spacer1ImageRef = ref<HTMLImageElement | null>(null)
 const spacer1ImageOpacity = ref(0)
 const spacer1ImageRotation = ref(0)
+const spacer2AsciiOpacity = ref(0)
 
 const handleScroll = () => {
   if (spacer1ImageRef.value) {
@@ -134,6 +157,19 @@ const handleScroll = () => {
     spacer1ImageOpacity.value = Math.max(0, Math.min(0.6, factor * 0.8))
     
     // Removed Lissajous spin logic
+  }
+
+  const spacer2Element = document.getElementById('connector-2')
+  if (spacer2Element) {
+    const rect2 = spacer2Element.getBoundingClientRect()
+    const centerY2 = rect2.top + rect2.height / 2
+    const windowCenterY = window.innerHeight / 2
+    
+    const distance2 = Math.abs(centerY2 - windowCenterY)
+    const maxDistance2 = window.innerHeight * 0.6
+    
+    const factor2 = 1 - (distance2 / maxDistance2)
+    spacer2AsciiOpacity.value = Math.max(0, Math.min(1.0, factor2 * 1.5))
   }
 }
 

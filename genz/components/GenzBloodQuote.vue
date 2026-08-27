@@ -55,9 +55,9 @@
           <span class="prompt">root@unmanaged:~$</span> <span class="cmd">ls -la ./directives</span>
         </div>
         <div class="cmd-output">
-          <a href="mailto:hello@unmanaged.club" class="term-link">> CONTACT_US.exe</a>
-          <a href="#" class="term-link">> MEET_THE_TEAM.sh</a>
-          <a href="#" class="term-link">> VIEW_ARCHIVES.log</a>
+          <button @click="scrollToSection('core-syndicate')" class="term-link bg-transparent border-none text-left">> CONTACT_US.exe</button>
+          <button @click="scrollToSection('core-syndicate')" class="term-link bg-transparent border-none text-left">> MEET_THE_TEAM.sh</button>
+          <button @click="scrollToSection('events-archive')" class="term-link bg-transparent border-none text-left">> VIEW_ARCHIVES.log</button>
         </div>
         <div class="cmd-line mt-3">
           <span class="prompt">root@unmanaged:~$</span> <span class="cursor animate-pulse">_</span>
@@ -77,6 +77,13 @@ const bloodWordRef = ref<HTMLElement | null>(null)
 
 let dropletRafId: number | null = null
 let sliceRafId: number | null = null
+
+const scrollToSection = (id: string) => {
+  const el = document.getElementById(id)
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth' })
+  }
+}
 
 // 1. 3D Parallax Tilt State
 const tiltX = ref(0)
