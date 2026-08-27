@@ -27,9 +27,24 @@
       <GenzPoemHero />
       
       <!-- Timeline Light Beam Connector 1 -->
-      <div class="h-[80vh] w-full pointer-events-none bg-transparent flex justify-center py-10">
+      <div class="h-[80vh] w-full pointer-events-none flex flex-col items-center justify-center relative overflow-hidden">
+        <!-- Dithered image container -->
         <div 
-          class="h-full w-[2px]"
+          class="absolute left-[8vw] flex items-center justify-center pointer-events-none"
+          :style="{ opacity: spacer1ImageOpacity }"
+        >
+
+          <img 
+            ref="spacer1ImageRef"
+            src="/1-transparent.png" 
+            alt="Dithered Reveal" 
+            class="relative z-10 max-h-[55vh] max-w-[50vw] object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.1)]"
+          />
+        </div>
+        
+        <!-- The light beam -->
+        <div 
+          class="h-full w-[2px] z-10"
           style="background: linear-gradient(to bottom, transparent 0%, #E6E6FA 15%, #E6E6FA 85%, transparent 100%); box-shadow: 0 0 20px rgba(230, 230, 250, 0.6), 0 0 40px rgba(181, 126, 220, 0.4);"
         ></div>
       </div>
@@ -47,6 +62,17 @@
 
       <!-- 3. Blood Quote Section -->
       <GenzBloodQuote />
+
+      <!-- Timeline Light Beam Connector 3 -->
+      <div class="h-[80vh] w-full pointer-events-none bg-transparent flex justify-center py-10">
+        <div 
+          class="h-full w-[2px]"
+          style="background: linear-gradient(to bottom, transparent 0%, #E6E6FA 15%, #E6E6FA 85%, transparent 100%); box-shadow: 0 0 20px rgba(230, 230, 250, 0.6), 0 0 40px rgba(181, 126, 220, 0.4);"
+        ></div>
+      </div>
+
+      <!-- 4. Team Members Section (GSAP Pinned Scroll) -->
+      <GenzTeamMembers />
     </main>
 
     <!-- Gen-Z Cyber Footer removed for empty canvas -->
@@ -71,10 +97,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import GenzPoemHero from './GenzPoemHero.vue'
 import GenzUfoHero from './GenzUfoHero.vue'
 import GenzBloodQuote from './GenzBloodQuote.vue'
+import GenzTeamMembers from './GenzTeamMembers.vue'
 import GenzSecretTerminal from './GenzSecretTerminal.vue'
 import { useSoundEngine } from '~~/genz/composables/useSoundEngine'
 import { useMode } from '~~/genz/composables/useMode'
@@ -84,6 +111,31 @@ const { setMode } = useMode()
 const isTerminalOpen = ref(false)
 const beatpadRef = ref<HTMLDivElement | null>(null)
 const toastMessage = ref<string | null>(null)
+
+// Removed Lissajous logic to replace with horizontal CHAOS animation
+
+// Spacer 1 Reveal Animation Logic
+const spacer1ImageRef = ref<HTMLImageElement | null>(null)
+const spacer1ImageOpacity = ref(0)
+const spacer1ImageRotation = ref(0)
+
+const handleScroll = () => {
+  if (spacer1ImageRef.value) {
+    const rect = spacer1ImageRef.value.getBoundingClientRect()
+    const centerY = rect.top + rect.height / 2
+    const windowCenterY = window.innerHeight / 2
+    
+    // Calculate distance from center of screen
+    const distance = Math.abs(centerY - windowCenterY)
+    const maxDistance = window.innerHeight * 0.6 // Starts fading when it's 60% away from center
+    
+    // Map distance to opacity (max 0.6)
+    const factor = 1 - (distance / maxDistance)
+    spacer1ImageOpacity.value = Math.max(0, Math.min(0.6, factor * 0.8))
+    
+    // Removed Lissajous spin logic
+  }
+}
 
 const scrollToBeatpad = () => {
   if (beatpadRef.value) {
@@ -119,12 +171,15 @@ onMounted(() => {
   sound.initSound()
   if (typeof window !== 'undefined') {
     window.addEventListener('keydown', handleGlobalKey)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll() // Trigger once on load
   }
 })
 
 onUnmounted(() => {
   if (typeof window !== 'undefined') {
     window.removeEventListener('keydown', handleGlobalKey)
+    window.removeEventListener('scroll', handleScroll)
   }
 })
 </script>
